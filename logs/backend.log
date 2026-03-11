@@ -1,0 +1,65 @@
+✅ Configuracao do PostgreSQL carregada
+✅ Base de dados inicializada
+🔍 Constraint encontrada: banco_horas_funcionario_id_fkey = FOREIGN KEY (funcionario_id) REFERENCES funcionarios(id) ON DELETE CASCADE
+🔍 Constraint encontrada: banco_horas_funcionario_nome_not_null = NOT NULL funcionario_nome
+🔍 Constraint encontrada: banco_horas_horas_check = CHECK (((horas >= 0) AND (horas <= 100)))
+🔍 Constraint encontrada: banco_horas_horas_not_null = NOT NULL horas
+🔍 Constraint encontrada: banco_horas_id_not_null = NOT NULL id
+🔍 Constraint encontrada: banco_horas_minutos_check = CHECK (((minutos >= 0) AND (minutos <= 59)))
+🔍 Constraint encontrada: banco_horas_minutos_not_null = NOT NULL minutos
+🔍 Constraint encontrada: banco_horas_pkey = PRIMARY KEY (id)
+🔍 Constraint encontrada: banco_horas_tipo_check = CHECK (((tipo)::text = ANY ((ARRAY['entrada'::character varying, 'saida'::character varying])::text[])))
+🔍 Constraint encontrada: banco_horas_tipo_not_null = NOT NULL tipo
+🔍 Constraint encontrada: banco_horas_total_minutos_not_null = NOT NULL total_minutos
+🚀 Servidor rodando na porta 3001
+📊 Health check: http://localhost:3001/api/health
+✅ Backup automatico realizado: backup-auto-2026-03-11T16-49-13-814Z.json
+[PAGAR FATURA] Dados recebidos: {
+  faturaId: 'daac49ea-c204-405c-b221-9bcacffb3747',
+  formaPagamento: 'Transferencia',
+  notasCreditoIds: [ 'c0a38d84-7e69-4aeb-b6c6-c4f3f9e7830b' ],
+  valoresNotas: undefined
+}
+[NOTA CREDITO] Processando nota nc-01-2026: {
+  notaId: 'c0a38d84-7e69-4aeb-b6c6-c4f3f9e7830b',
+  valorNotaRecebido: null,
+  valorOriginal: '500.00',
+  valorUtilizadoAnterior: '0.00',
+  valorDisponivel: 500,
+  valorAUsar: 500,
+  novoValorUtilizado: 500,
+  vaiCriarRestante: false
+}
+[PAGAR FATURA] Dados recebidos: {
+  faturaId: '5b2d28c8-95d9-4b54-aa8d-60b82769fe52',
+  formaPagamento: 'Transferencia',
+  notasCreditoIds: [ '39f1dee2-e70e-4689-b5af-fd2394f84a25' ],
+  valoresNotas: undefined
+}
+[NOTA CREDITO] Processando nota nc-02-2026: {
+  notaId: '39f1dee2-e70e-4689-b5af-fd2394f84a25',
+  valorNotaRecebido: null,
+  valorOriginal: '200.00',
+  valorUtilizadoAnterior: '0.00',
+  valorDisponivel: 200,
+  valorAUsar: 100,
+  novoValorUtilizado: 100,
+  vaiCriarRestante: true
+}
+[NOTA CREDITO] Criando nota restante para nc-02-2026: {
+  valorOriginal: '200.00',
+  novoValorUtilizado: 100,
+  valorRestante: 100,
+  fornecedorId: '1b251e31-d5d8-43c3-837e-74a2cd68daa9'
+}
+[NOTA CREDITO] Nova nota criada: {
+  id: 'b952dc2a-31fd-4289-b600-cf06d09dc4f8',
+  numero_nota: 'nc-02-2026-RESTANTE',
+  fornecedor_id: '1b251e31-d5d8-43c3-837e-74a2cd68daa9',
+  fatura_id: null,
+  valor: '100.00',
+  valor_utilizado: '0.00',
+  data: 2026-03-11T00:00:00.000Z,
+  utilizada: false,
+  created_at: 2026-03-11T17:38:38.040Z
+}
